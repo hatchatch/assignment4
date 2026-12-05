@@ -1,0 +1,19 @@
+# Base stage with all technical requirements
+FROM fedora:latest AS base
+
+RUN dnf upgrade -y && \
+    dnf install -y httpd && \
+    dnf clean all
+
+EXPOSE 80
+ENTRYPOINT ["httpd", "-D", "FOREGROUND"]
+
+# First website image stage
+FROM base AS website1
+COPY website1.html /var/www/html/website1.html
+LABEL website=1
+
+# Second website image stage
+FROM base AS website2
+COPY website2.html /var/www/html/website2.html
+LABEL website=2
